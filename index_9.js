@@ -254,13 +254,14 @@
             const displayTitle = escapeHtml(eventHumorTitle(event.title));
             const description = escapeHtml(eventBlurb(event.title));
             const src = `assets/${encodeURI(event.media)}`;
+            const fallbackSrc = encodeURI(event.media);
             const likes = demoLikes(index);
             const media = isVideo(event.media)
                 ? `<video src="${src}" autoplay loop muted playsinline preload="metadata"></video>`
-                : `<img src="${src}" alt="${title}" loading="lazy" onerror="this.src='assets/school-logo.jpg'">`;
+                : `<img src="${src}" alt="${title}" loading="lazy" onerror="this.onerror=function(){this.onerror=null;this.src='school-logo.jpg'};this.src='${fallbackSrc}'">`;
             const backVisual = isVideo(event.media)
                 ? `<video class="event-back-visual" src="${src}" autoplay loop muted playsinline preload="metadata"></video>`
-                : `<img class="event-back-visual" src="${src}" alt="" loading="lazy" onerror="this.src='assets/school-logo.jpg'">`;
+                : `<img class="event-back-visual" src="${src}" alt="" loading="lazy" onerror="this.onerror=function(){this.onerror=null;this.src='school-logo.jpg'};this.src='${fallbackSrc}'">`;
             const expandButton = isVideo(event.media) ? "" : `
                 <button class="event-expand-btn" type="button" data-full-src="${src}" data-full-title="${title}" aria-label="הגדלת התמונה">
                     <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>
